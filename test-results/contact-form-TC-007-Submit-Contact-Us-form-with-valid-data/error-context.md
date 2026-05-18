@@ -16,33 +16,10 @@ Test timeout of 30000ms exceeded.
 ```
 
 ```
-Error: page.fill: Test timeout of 30000ms exceeded.
+Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
 Call log:
-  - waiting for locator('input[name="name"]')
+  - navigating to "https://safora.se/en/contact", waiting until "load"
 
-```
-
-# Page snapshot
-
-```yaml
-- generic [active] [ref=e1]:
-  - generic [ref=e2]:
-    - generic "Language switcher" [ref=e3]:
-      - button "EN" [ref=e4] [cursor=pointer]
-      - button "SV" [ref=e5] [cursor=pointer]
-    - main [ref=e6]:
-      - generic [ref=e9]:
-        - heading "404" [level=1] [ref=e10]
-        - 'heading "Safety Protocol: Page Not Located" [level=2] [ref=e11]'
-        - paragraph [ref=e12]: The safety management module you are looking for has been moved, archived, or never existed in the current version of the platform.
-        - link "Back to Safety (Home)" [ref=e13] [cursor=pointer]:
-          - /url: /index.html
-  - generic:
-    - generic: 👋 Chat with us!
-  - button "Chat 1" [ref=e14] [cursor=pointer]:
-    - img "Chat" [ref=e16]
-    - img [ref=e19]
-    - generic [ref=e21]: "1"
 ```
 
 # Test source
@@ -54,11 +31,11 @@ Call log:
   4  | test('TC-007: Submit Contact Us form with valid data', async ({ page }) => {
   5  |   
   6  |   // Go to the Contact Us page
-  7  |   await page.goto('https://safora.se/en/contact');
+> 7  |   await page.goto('https://safora.se/en/contact');
+     |              ^ Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
   8  | 
   9  |   // Fill in the Name field
-> 10 |   await page.fill('input[name="name"]', 'John Doe');
-     |              ^ Error: page.fill: Test timeout of 30000ms exceeded.
+  10 |   await page.fill('input[name="name"]', 'John Doe');
   11 | 
   12 |   // Fill in the Email field
   13 |   await page.fill('input[name="email"]', 'johndoe@example.com');
